@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year Oishee 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff758c, #ff7eb3);
+      --text-color: #fff;
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --button-bg: #ff2d75;
+      --button-hover: #e91e63;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: var(--text-color);
+      transition: 0.5s;
+    }
+
+    /* Floating hearts */
+    .heart-float {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 30px 22px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: popIn 1.5s ease;
+      z-index: 10;
+      transition: 0.5s;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h1 span { color: #fff176; }
+
+    .year { font-size: 20px; margin-bottom: 18px; }
+    p { font-size: 16px; line-height: 1.6; margin-bottom: 14px; }
+
+    .poem { font-size: 15px; font-style: italic; margin-bottom: 16px; }
+    .shayari { font-size: 15px; margin-bottom: 20px; color: #ffeef3; }
+
+    button {
+      background: var(--button-bg);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+      transform: scale(1.08);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 1s ease;
+      font-size: 16px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .beat { display: inline-block; animation: beat 1.2s infinite; }
+    @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+    /* Dark Mode */
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #141414, #333);
+      --text-color: #eee;
+      --card-bg: rgba(0, 0, 0, 0.3);
+      --button-bg: #4caf50;
+      --button-hover: #388e3c;
+    }
+
+    #signature {
+      font-size: 12px;
+      color: #fff;
+      margin-top: 20px;
+      opacity: 0.7;
+    }
+
+    .mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .mode-toggle:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="heart-float" style="left:10%;">❤️</div>
+  <div class="heart-float" style="left:30%; animation-delay:1s;">💖</div>
+  <div class="heart-float" style="left:50%; animation-delay:2s;">💕</div>
+  <div class="heart-float" style="left:70%; animation-delay:3s;">💘</div>
+  <div class="heart-float" style="left:90%; animation-delay:4s;">❤️</div>
+
+  <div class="card">
+    <h1>Happy New Year <br><span>Oishee 🐦💖</span></h1>
+    <div class="year">Welcome 2026 ✨🎉</div>
+
+    <p>
+      A new year means new smiles,  
+      new hopes, and new memories…  
+      and having you makes everything feel brighter ✨
+    </p>
+
+    <div class="poem">
+      “In this brand new year so bright,  
+      I wish you dreams that take flight.  
+      May your days be soft and sweet,  
+      And every smile feel complete.” 🌸
+    </div>
+
+    <div class="shayari">
+      “Naya saal aaya hai muskaan ke saath,  
+      Tum ho toh har din lagta hai khaas.  
+      Dua hai meri, khush raho tum hamesha,  
+      Meri har wish judi hai sirf tumhare saath.” 💕
+    </div>
+
+    <button onclick="showMsg()">Tap for a Cute Surprise 🎁</button>
+
+    <div id="msg" class="hidden">
+      Oishee 💖<br><br>
+      May this new year give you  
+      endless happiness, peaceful nights,  
+      cute moments and reasons to smile every day ✨  
+      <br><br>
+      Someone out there truly cares for you 💫  
+      <br><br>
+      <span class="beat">❤️</span>
+    </div>
+
+    <div id="signature">Developed by Sojib</div>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">Dark / Light Mode</button>
+
+  <script>
+    function showMsg() {
+      document.getElementById("msg").style.display = "block";
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+</body>
+</html>
